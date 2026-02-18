@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Only server-side (Functions) can write opt_out_runs
+    match /opt_out_runs/{runId} {
+      allow read: if false;
+      allow write: if false;
+    }
+    // Deny all client-side access by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
